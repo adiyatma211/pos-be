@@ -6,18 +6,31 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreTransactionRequest;
 use App\Http\Resources\TransactionResource;
 use App\Models\Product;
+use App\Models\Receipt;
 use App\Models\StockLog;
 use App\Models\Transaction;
+use App\Services\ReceiptPdfService;
+use App\Services\SimplePdfService;
 use Carbon\Carbon;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
 class TransactionController extends Controller
 {
+    private ReceiptPdfService $receiptService;
+    private SimplePdfService $simplePdfService;
+
+    public function __construct(ReceiptPdfService $receiptService, SimplePdfService $simplePdfService)
+    {
+        $this->receiptService = $receiptService;
+        $this->simplePdfService = $simplePdfService;
+    }
+
     /**
      * Display a listing of the resource.
      */
@@ -26,10 +39,27 @@ class TransactionController extends Controller
         [$startDate, $endDate] = $this->resolveDateRange($request);
 
         $query = Transaction::query()
-            ->with(['items'])
+            ->with(['items', 'receipt'])
             ->withCount('items')
             ->when($startDate, fn ($q) => $q->where('created_at', '>=', $startDate))
             ->when($endDate, fn ($q) => $q->where('created_at', '<=', $endDate))
+            ->when($request->filled('search'), function ($q) use ($request) {
+                $search = $request->input('search');
+                $q->where(function ($subQuery) use ($search) {
+                    $subQuery->where('code', 'like', "%{$search}%")
+                             ->orWhereHas('items', function ($itemQuery) use ($search) {
+                                 $itemQuery->where('product_name', 'like', "%{$search}%");
+                             });
+                });
+            })
+            ->when($request->filled('has_receipt'), function ($q) use ($request) {
+                $hasReceipt = filter_var($request->input('has_receipt'), FILTER_VALIDATE_BOOLEAN);
+                if ($hasReceipt) {
+                    $q->whereHas('receipt');
+                } else {
+                    $q->whereDoesntHave('receipt');
+                }
+            })
             ->latest();
 
         if (($perPage = (int) $request->integer('per_page')) > 0) {
@@ -132,6 +162,9 @@ class TransactionController extends Controller
             return $transaction->load('items')->loadCount('items');
         });
 
+        // Auto-generate receipt PDF - REMOVED (now handled by frontend upload)
+        // $this->generateReceiptInBackground($transaction);
+
         return (new TransactionResource($transaction))
             ->additional(['message' => 'Transaksi tersimpan.'])
             ->response()
@@ -143,7 +176,7 @@ class TransactionController extends Controller
      */
     public function show(Transaction $transaction): TransactionResource
     {
-        return new TransactionResource($transaction->load('items')->loadCount('items'));
+        return new TransactionResource($transaction->load(['items', 'receipt'])->loadCount('items'));
     }
 
     /**
@@ -184,6 +217,51 @@ class TransactionController extends Controller
             return Carbon::parse($value);
         } catch (\Exception) {
             return null;
+        }
+    }
+
+    /**
+     * Generate receipt PDF in background (non-blocking)
+     */
+    private function generateReceiptInBackground(Transaction $transaction): void
+    {
+        try {
+            // Check if receipt already exists
+            if ($transaction->receipt) {
+                Log::info("Receipt already exists for transaction {$transaction->code}");
+                return;
+            }
+
+            // Generate receipt async to not block response
+            dispatch(function () use ($transaction) {
+                try {
+                    // Try PDF service first, fallback to simple text
+                    try {
+                        $result = $this->receiptService->generateAndStore($transaction);
+
+                        if (!$result['success']) {
+                            throw new \Exception($result['message'] ?? 'PDF generation failed');
+                        }
+
+                        Log::info("PDF Receipt generated successfully for transaction {$transaction->code}: {$result['receipt']->filename}");
+                    } catch (\Exception $pdfError) {
+                        // Fallback to simple text receipt
+                        $result = $this->simplePdfService->generateSimpleReceipt($transaction);
+
+                        if (!$result['success']) {
+                            throw new \Exception($result['message'] ?? 'Simple receipt generation failed');
+                        }
+
+                        Log::info("Simple Receipt generated successfully for transaction {$transaction->code}: {$result['receipt']->filename}");
+                    }
+                } catch (\Exception $e) {
+                    Log::error("Error generating receipt for transaction {$transaction->code}: " . $e->getMessage());
+                    // Silently fail - receipt generation shouldn't block transaction
+                }
+            })->afterResponse();
+
+        } catch (\Exception $e) {
+            Log::error("Failed to dispatch receipt generation for transaction {$transaction->code}: " . $e->getMessage());
         }
     }
 }

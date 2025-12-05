@@ -16,7 +16,7 @@ return new class extends Migration
             $table->integer('transaction_id');
             $table->integer('product_id');
             $table->string('product_name');
-            $table->decimal('priccolumn: e');
+            $table->decimal('price', 8, 2);
             $table->decimal('qty');
             $table->timestamps();
         });

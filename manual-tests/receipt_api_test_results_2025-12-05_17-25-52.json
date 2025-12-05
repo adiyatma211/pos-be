@@ -1,0 +1,344 @@
+{
+    "health_check": {
+        "status": true,
+        "status_code": 200,
+        "response": {
+            "status": "ok"
+        }
+    },
+    "transactions_new_fields": {
+        "status": true,
+        "status_code": 200,
+        "has_required_fields": true,
+        "sample_transaction": {
+            "id": "TRX-251205225230SSB",
+            "code": "TRX-251205225230SSB",
+            "referenceId": 34,
+            "subtotal": 136000,
+            "total": 136000,
+            "paid": 150000,
+            "change": 14000,
+            "itemCount": 2,
+            "createdAt": "2025-12-05T15:52:30.000000Z",
+            "items": [
+                {
+                    "id": 35,
+                    "productId": 6,
+                    "name": "Babi Panggang",
+                    "price": 12000,
+                    "qty": 3
+                },
+                {
+                    "id": 36,
+                    "productId": 1,
+                    "name": "Nasi Goreng",
+                    "price": 25000,
+                    "qty": 4
+                }
+            ],
+            "receipt": {
+                "id": 19,
+                "transaction_id": 34,
+                "filename": "struk-trx-251205225230ssb-20251205225230.pdf",
+                "path": "receipts\/2025\/12\/05\/struk-trx-251205225230ssb-20251205225230.pdf",
+                "url": "\/storage\/receipts\/2025\/12\/05\/struk-trx-251205225230ssb-20251205225230.pdf",
+                "download_url": "http:\/\/localhost:8000\/receipts\/19\/download",
+                "file_size": 6126,
+                "generated_at": "2025-12-05T15:52:30.000000Z",
+                "created_at": "2025-12-05T15:52:30.000000Z",
+                "updated_at": "2025-12-05T15:52:30.000000Z"
+            },
+            "hasReceipt": true,
+            "receiptGeneratedAt": "2025-12-05T15:52:30.000000Z",
+            "receiptDownloadUrl": "http:\/\/localhost:8000\/receipts\/19\/download"
+        },
+        "response_keys": [
+            "id",
+            "code",
+            "referenceId",
+            "subtotal",
+            "total",
+            "paid",
+            "change",
+            "itemCount",
+            "createdAt",
+            "items",
+            "receipt",
+            "hasReceipt",
+            "receiptGeneratedAt",
+            "receiptDownloadUrl"
+        ]
+    },
+    "filter_has_receipt": {
+        "status": true,
+        "has_receipt_true_count": 5,
+        "has_receipt_false_count": 5,
+        "all_have_receipt": true,
+        "all_dont_have_receipt": true,
+        "sample_with_receipt": {
+            "id": "TRX-251205225230SSB",
+            "code": "TRX-251205225230SSB",
+            "referenceId": 34,
+            "subtotal": 136000,
+            "total": 136000,
+            "paid": 150000,
+            "change": 14000,
+            "itemCount": 2,
+            "createdAt": "2025-12-05T15:52:30.000000Z",
+            "items": [
+                {
+                    "id": 35,
+                    "productId": 6,
+                    "name": "Babi Panggang",
+                    "price": 12000,
+                    "qty": 3
+                },
+                {
+                    "id": 36,
+                    "productId": 1,
+                    "name": "Nasi Goreng",
+                    "price": 25000,
+                    "qty": 4
+                }
+            ],
+            "receipt": {
+                "id": 19,
+                "transaction_id": 34,
+                "filename": "struk-trx-251205225230ssb-20251205225230.pdf",
+                "path": "receipts\/2025\/12\/05\/struk-trx-251205225230ssb-20251205225230.pdf",
+                "url": "\/storage\/receipts\/2025\/12\/05\/struk-trx-251205225230ssb-20251205225230.pdf",
+                "download_url": "http:\/\/localhost:8000\/receipts\/19\/download",
+                "file_size": 6126,
+                "generated_at": "2025-12-05T15:52:30.000000Z",
+                "created_at": "2025-12-05T15:52:30.000000Z",
+                "updated_at": "2025-12-05T15:52:30.000000Z"
+            },
+            "hasReceipt": true,
+            "receiptGeneratedAt": "2025-12-05T15:52:30.000000Z",
+            "receiptDownloadUrl": "http:\/\/localhost:8000\/receipts\/19\/download"
+        },
+        "sample_without_receipt": {
+            "id": "TRX-251205152132CPS",
+            "code": "TRX-251205152132CPS",
+            "referenceId": 29,
+            "subtotal": 50000,
+            "total": 50000,
+            "paid": 55000,
+            "change": 5000,
+            "itemCount": 1,
+            "createdAt": "2025-12-05T08:21:32.000000Z",
+            "items": [
+                {
+                    "id": 30,
+                    "productId": 1,
+                    "name": "Nasi Goreng",
+                    "price": 25000,
+                    "qty": 2
+                }
+            ],
+            "receipt": null,
+            "hasReceipt": null,
+            "receiptGeneratedAt": null,
+            "receiptDownloadUrl": null
+        }
+    },
+    "search_transaction_code": {
+        "status": true,
+        "search_term": "TRX-251205225230SSB",
+        "results_count": 1,
+        "found_correct_transaction": true,
+        "sample_result": {
+            "id": "TRX-251205225230SSB",
+            "code": "TRX-251205225230SSB",
+            "referenceId": 34,
+            "subtotal": 136000,
+            "total": 136000,
+            "paid": 150000,
+            "change": 14000,
+            "itemCount": 2,
+            "createdAt": "2025-12-05T15:52:30.000000Z",
+            "items": [
+                {
+                    "id": 35,
+                    "productId": 6,
+                    "name": "Babi Panggang",
+                    "price": 12000,
+                    "qty": 3
+                },
+                {
+                    "id": 36,
+                    "productId": 1,
+                    "name": "Nasi Goreng",
+                    "price": 25000,
+                    "qty": 4
+                }
+            ],
+            "receipt": {
+                "id": 19,
+                "transaction_id": 34,
+                "filename": "struk-trx-251205225230ssb-20251205225230.pdf",
+                "path": "receipts\/2025\/12\/05\/struk-trx-251205225230ssb-20251205225230.pdf",
+                "url": "\/storage\/receipts\/2025\/12\/05\/struk-trx-251205225230ssb-20251205225230.pdf",
+                "download_url": "http:\/\/localhost:8000\/receipts\/19\/download",
+                "file_size": 6126,
+                "generated_at": "2025-12-05T15:52:30.000000Z",
+                "created_at": "2025-12-05T15:52:30.000000Z",
+                "updated_at": "2025-12-05T15:52:30.000000Z"
+            },
+            "hasReceipt": true,
+            "receiptGeneratedAt": "2025-12-05T15:52:30.000000Z",
+            "receiptDownloadUrl": "http:\/\/localhost:8000\/receipts\/19\/download"
+        }
+    },
+    "search_product_name": {
+        "status": true,
+        "search_term": "a",
+        "results_count": 5,
+        "sample_result": {
+            "id": "TRX-251205225230SSB",
+            "code": "TRX-251205225230SSB",
+            "referenceId": 34,
+            "subtotal": 136000,
+            "total": 136000,
+            "paid": 150000,
+            "change": 14000,
+            "itemCount": 2,
+            "createdAt": "2025-12-05T15:52:30.000000Z",
+            "items": [
+                {
+                    "id": 35,
+                    "productId": 6,
+                    "name": "Babi Panggang",
+                    "price": 12000,
+                    "qty": 3
+                },
+                {
+                    "id": 36,
+                    "productId": 1,
+                    "name": "Nasi Goreng",
+                    "price": 25000,
+                    "qty": 4
+                }
+            ],
+            "receipt": {
+                "id": 19,
+                "transaction_id": 34,
+                "filename": "struk-trx-251205225230ssb-20251205225230.pdf",
+                "path": "receipts\/2025\/12\/05\/struk-trx-251205225230ssb-20251205225230.pdf",
+                "url": "\/storage\/receipts\/2025\/12\/05\/struk-trx-251205225230ssb-20251205225230.pdf",
+                "download_url": "http:\/\/localhost:8000\/receipts\/19\/download",
+                "file_size": 6126,
+                "generated_at": "2025-12-05T15:52:30.000000Z",
+                "created_at": "2025-12-05T15:52:30.000000Z",
+                "updated_at": "2025-12-05T15:52:30.000000Z"
+            },
+            "hasReceipt": true,
+            "receiptGeneratedAt": "2025-12-05T15:52:30.000000Z",
+            "receiptDownloadUrl": "http:\/\/localhost:8000\/receipts\/19\/download"
+        }
+    },
+    "filter_date_range": {
+        "status": true,
+        "date_range": "2025-12-05",
+        "results_count": 5,
+        "all_in_date_range": true,
+        "sample_result": {
+            "id": "TRX-251205225230SSB",
+            "code": "TRX-251205225230SSB",
+            "referenceId": 34,
+            "subtotal": 136000,
+            "total": 136000,
+            "paid": 150000,
+            "change": 14000,
+            "itemCount": 2,
+            "createdAt": "2025-12-05T15:52:30.000000Z",
+            "items": [
+                {
+                    "id": 35,
+                    "productId": 6,
+                    "name": "Babi Panggang",
+                    "price": 12000,
+                    "qty": 3
+                },
+                {
+                    "id": 36,
+                    "productId": 1,
+                    "name": "Nasi Goreng",
+                    "price": 25000,
+                    "qty": 4
+                }
+            ],
+            "receipt": {
+                "id": 19,
+                "transaction_id": 34,
+                "filename": "struk-trx-251205225230ssb-20251205225230.pdf",
+                "path": "receipts\/2025\/12\/05\/struk-trx-251205225230ssb-20251205225230.pdf",
+                "url": "\/storage\/receipts\/2025\/12\/05\/struk-trx-251205225230ssb-20251205225230.pdf",
+                "download_url": "http:\/\/localhost:8000\/receipts\/19\/download",
+                "file_size": 6126,
+                "generated_at": "2025-12-05T15:52:30.000000Z",
+                "created_at": "2025-12-05T15:52:30.000000Z",
+                "updated_at": "2025-12-05T15:52:30.000000Z"
+            },
+            "hasReceipt": true,
+            "receiptGeneratedAt": "2025-12-05T15:52:30.000000Z",
+            "receiptDownloadUrl": "http:\/\/localhost:8000\/receipts\/19\/download"
+        }
+    },
+    "get_transaction_by_id": {
+        "status": false,
+        "transaction_id": "TRX-251205225230SSB",
+        "has_required_fields": false,
+        "transaction_data": {
+            "data": {
+                "id": "TRX-251205225230SSB",
+                "code": "TRX-251205225230SSB",
+                "referenceId": 34,
+                "subtotal": 136000,
+                "total": 136000,
+                "paid": 150000,
+                "change": 14000,
+                "itemCount": 2,
+                "createdAt": "2025-12-05T15:52:30.000000Z",
+                "items": [
+                    {
+                        "id": 35,
+                        "productId": 6,
+                        "name": "Babi Panggang",
+                        "price": 12000,
+                        "qty": 3
+                    },
+                    {
+                        "id": 36,
+                        "productId": 1,
+                        "name": "Nasi Goreng",
+                        "price": 25000,
+                        "qty": 4
+                    }
+                ],
+                "receipt": {
+                    "id": 19,
+                    "transaction_id": 34,
+                    "filename": "struk-trx-251205225230ssb-20251205225230.pdf",
+                    "path": "receipts\/2025\/12\/05\/struk-trx-251205225230ssb-20251205225230.pdf",
+                    "url": "\/storage\/receipts\/2025\/12\/05\/struk-trx-251205225230ssb-20251205225230.pdf",
+                    "download_url": "http:\/\/localhost:8000\/receipts\/19\/download",
+                    "file_size": 6126,
+                    "generated_at": "2025-12-05T15:52:30.000000Z",
+                    "created_at": "2025-12-05T15:52:30.000000Z",
+                    "updated_at": "2025-12-05T15:52:30.000000Z"
+                },
+                "hasReceipt": true,
+                "receiptGeneratedAt": "2025-12-05T15:52:30.000000Z",
+                "receiptDownloadUrl": "http:\/\/localhost:8000\/receipts\/19\/download"
+            }
+        },
+        "receipt_data": null
+    },
+    "get_receipt_by_transaction": {
+        "status": true,
+        "transaction_id": 34,
+        "not_found": true,
+        "response": null
+    }
+}

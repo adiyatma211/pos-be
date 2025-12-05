@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dir:*)",
+      "Bash(php artisan tinker:*)",
+      "Bash(php artisan make:command:*)",
+      "Bash(php artisan db:show:*)",
+      "Bash(php artisan migrate:*)",
+      "Bash(php:*)",
+      "Bash(curl:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}

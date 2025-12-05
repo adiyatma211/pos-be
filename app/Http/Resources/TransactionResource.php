@@ -25,6 +25,18 @@ class TransactionResource extends JsonResource
             'itemCount' => $this->items_count ?? $this->items?->count(),
             'createdAt' => $this->created_at?->toISOString(),
             'items' => TransactionItemResource::collection($this->whenLoaded('items')),
+            'receipt' => $this->whenLoaded('receipt', function () {
+                return $this->receipt ? new ReceiptResource($this->receipt) : null;
+            }),
+            'hasReceipt' => $this->whenLoaded('receipt', function () {
+                return !is_null($this->receipt);
+            }),
+            'receiptGeneratedAt' => $this->whenLoaded('receipt', function () {
+                return $this->receipt?->generated_at?->toISOString();
+            }),
+            'receiptDownloadUrl' => $this->whenLoaded('receipt', function () {
+                return $this->receipt?->download_url;
+            }),
         ];
     }
 }
