@@ -23,6 +23,7 @@ class ProductFactory extends Factory
             'stock' => fake()->numberBetween(0, 200),
             'photo_url' => fake()->optional()->imageUrl(),
             'category_id' => Category::factory(),
+            'location_id' => \App\Models\Location::factory(),
         ];
     }
 }

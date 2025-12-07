@@ -16,9 +16,10 @@ class TransactionApiTest extends TestCase
 
     public function test_it_creates_transaction_and_updates_stock(): void
     {
-        $category = Category::factory()->create();
+        $category = Category::factory()->create(['location_id' => $this->location->id]);
         $product = Product::factory()->create([
             'category_id' => $category->id,
+            'location_id' => $this->location->id,
             'price' => 20000,
             'stock' => 5,
         ]);
@@ -44,7 +45,11 @@ class TransactionApiTest extends TestCase
 
     public function test_it_validates_paid_amount_on_transaction(): void
     {
-        $product = Product::factory()->create(['price' => 10000, 'stock' => 5]);
+        $product = Product::factory()->create([
+            'location_id' => $this->location->id,
+            'price' => 10000,
+            'stock' => 5
+        ]);
 
         $response = $this->postJson('/api/v1/transactions', [
             'items' => [
@@ -60,9 +65,12 @@ class TransactionApiTest extends TestCase
     public function test_it_filters_transactions_by_range_and_shows_single_transaction(): void
     {
         Carbon::setTestNow('2024-01-10 10:00:00');
-        $product = Product::factory()->create();
+        $product = Product::factory()->create(['location_id' => $this->location->id]);
 
-        $recent = Transaction::factory()->create(['created_at' => now()->subDays(2)]);
+        $recent = Transaction::factory()->create([
+            'created_at' => now()->subDays(2),
+            'location_id' => $this->location->id
+        ]);
         TransactionItem::factory()->create([
             'transaction_id' => $recent->id,
             'product_id' => $product->id,
@@ -71,7 +79,10 @@ class TransactionApiTest extends TestCase
             'qty' => 1,
         ]);
 
-        $old = Transaction::factory()->create(['created_at' => now()->subDays(15)]);
+        $old = Transaction::factory()->create([
+            'created_at' => now()->subDays(15),
+            'location_id' => $this->location->id
+        ]);
         TransactionItem::factory()->create(['transaction_id' => $old->id]);
 
         $listResponse = $this->getJson('/api/v1/transactions?range=week');

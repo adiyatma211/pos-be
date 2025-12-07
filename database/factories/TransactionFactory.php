@@ -26,6 +26,7 @@ class TransactionFactory extends Factory
             'total' => $total,
             'paid' => $paid,
             'change' => $paid - $total,
+            'location_id' => \App\Models\Location::factory(),
         ];
     }
 }

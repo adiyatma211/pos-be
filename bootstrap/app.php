@@ -14,6 +14,14 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         // Enable CORS for API routes
         $middleware->append(\Illuminate\Http\Middleware\HandleCors::class);
+        
+        // Register custom middleware
+        $middleware->alias([
+            'permission' => \App\Http\Middleware\PermissionMiddleware::class,
+            'role' => \App\Http\Middleware\RoleMiddleware::class,
+            'location' => \App\Http\Middleware\LocationMiddleware::class,
+        ]);
+        
         // $middleware->statefulApi();
     })
     ->withExceptions(function (Exceptions $exceptions) {

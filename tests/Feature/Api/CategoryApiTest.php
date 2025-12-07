@@ -9,7 +9,6 @@ use Tests\TestCase;
 
 class CategoryApiTest extends TestCase
 {
-    use RefreshDatabase;
 
     public function test_it_returns_default_category_when_empty(): void
     {

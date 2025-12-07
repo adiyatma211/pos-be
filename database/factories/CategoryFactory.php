@@ -18,6 +18,7 @@ class CategoryFactory extends Factory
     {
         return [
             'name' => fake()->unique()->words(2, true),
+            'location_id' => \App\Models\Location::factory(),
         ];
     }
 }

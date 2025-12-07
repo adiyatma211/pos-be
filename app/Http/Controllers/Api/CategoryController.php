@@ -17,11 +17,22 @@ class CategoryController extends Controller
      */
     public function index(): AnonymousResourceCollection
     {
-        $categories = Category::query()->orderBy('name')->get();
+        $locationId = request()->input('current_location_id');
+        
+        $categories = Category::query()
+            ->forLocation($locationId)
+            ->orderBy('name')
+            ->get();
 
         if ($categories->isEmpty()) {
-            Category::query()->firstOrCreate(['name' => 'Umum']);
-            $categories = Category::query()->orderBy('name')->get();
+            Category::query()->firstOrCreate([
+                'name' => 'Umum',
+                'location_id' => $locationId,
+            ]);
+            $categories = Category::query()
+                ->forLocation($locationId)
+                ->orderBy('name')
+                ->get();
         }
 
         return CategoryResource::collection($categories);
@@ -32,7 +43,10 @@ class CategoryController extends Controller
      */
     public function store(StoreCategoryRequest $request): CategoryResource
     {
-        $category = Category::create($request->validated());
+        $data = $request->validated();
+        $data['location_id'] = $request->input('current_location_id');
+        
+        $category = Category::create($data);
 
         return new CategoryResource($category);
     }

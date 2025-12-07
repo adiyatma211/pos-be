@@ -20,10 +20,14 @@ class StockLogController extends Controller
      */
     public function index(Request $request): AnonymousResourceCollection
     {
+        $locationId = $request->input('current_location_id');
+        
         $query = StockLog::query()
+            ->join('products', 'stock_logs.product_id', '=', 'products.id')
+            ->where('products.location_id', $locationId)
             ->with(['product', 'transaction'])
             ->when($request->filled('product_id'), fn ($q) => $q->where('product_id', $request->input('product_id')))
-            ->latest();
+            ->orderBy('stock_logs.created_at', 'desc');
 
         $limit = max(1, (int) $request->integer('limit', 20));
 
@@ -37,8 +41,12 @@ class StockLogController extends Controller
     {
         $payload = $request->validated();
 
-        $log = DB::transaction(function () use ($payload) {
-            $product = Product::query()->whereKey($payload['product_id'])->lockForUpdate()->firstOrFail();
+        $log = DB::transaction(function () use ($payload, $request) {
+            $product = Product::query()
+                ->whereKey($payload['product_id'])
+                ->where('location_id', $request->input('current_location_id'))
+                ->lockForUpdate()
+                ->firstOrFail();
 
             if ($payload['type'] === 'out' && $product->stock < $payload['amount']) {
                 throw ValidationException::withMessages([

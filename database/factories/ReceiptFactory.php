@@ -23,6 +23,7 @@ class ReceiptFactory extends Factory
         
         return [
             'transaction_id' => $transaction->id,
+            'location_id' => $transaction->location_id,
             'filename' => $filename,
             'path' => 'receipts/' . now()->format('Y/m/d') . '/' . $filename,
             'file_hash' => hash('sha256', fake()->text),

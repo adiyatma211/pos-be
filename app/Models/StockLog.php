@@ -18,6 +18,7 @@ class StockLog extends Model
         'type',
         'amount',
         'note',
+        'location_id',
     ];
 
     protected $casts = [
@@ -32,5 +33,18 @@ class StockLog extends Model
     public function transaction(): BelongsTo
     {
         return $this->belongsTo(Transaction::class);
+    }
+
+    public function location(): BelongsTo
+    {
+        return $this->belongsTo(Location::class);
+    }
+
+    /**
+     * Scope a query to only include stock logs for a specific location.
+     */
+    public function scopeForLocation($query, $locationId)
+    {
+        return $query->where('location_id', $locationId);
     }
 }

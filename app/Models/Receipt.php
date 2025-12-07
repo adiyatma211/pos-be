@@ -19,6 +19,7 @@ class Receipt extends Model
         'file_hash',
         'file_size',
         'generated_at',
+        'location_id',
     ];
 
     protected $casts = [

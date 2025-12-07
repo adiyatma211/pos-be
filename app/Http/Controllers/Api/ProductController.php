@@ -18,8 +18,11 @@ class ProductController extends Controller
      */
     public function index(Request $request): AnonymousResourceCollection
     {
+        $locationId = $request->input('current_location_id');
+        
         $query = Product::query()
             ->with('category')
+            ->forLocation($locationId)
             ->orderBy('name');
 
         // Ambil dari payload JSON
@@ -45,7 +48,12 @@ class ProductController extends Controller
     }
     public function search(Request $request)
     {
-        $query = Product::query()->with('category')->orderBy('name');
+        $locationId = $request->input('current_location_id');
+        
+        $query = Product::query()
+            ->with('category')
+            ->forLocation($locationId)
+            ->orderBy('name');
 
         if ($categoryId = $request->input('category_id')) {
             $query->where('category_id', $categoryId);
@@ -72,6 +80,7 @@ class ProductController extends Controller
     public function store(StoreProductRequest $request): ProductResource
     {
         $data = $request->validated();
+        $data['location_id'] = $request->input('current_location_id');
 
         $product = Product::create([
             'name' => $data['name'],
@@ -79,6 +88,7 @@ class ProductController extends Controller
             'stock' => $data['stock'] ?? 0,
             'photo_url' => $data['photo'] ?? null,
             'category_id' => $data['category_id'],
+            'location_id' => $data['location_id'],
         ]);
 
         return new ProductResource($product->load('category'));

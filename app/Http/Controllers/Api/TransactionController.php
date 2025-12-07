@@ -38,7 +38,10 @@ class TransactionController extends Controller
     {
         [$startDate, $endDate] = $this->resolveDateRange($request);
 
+        $locationId = $request->input('current_location_id');
+        
         $query = Transaction::query()
+            ->where('location_id', $locationId)
             ->with(['items', 'receipt'])
             ->withCount('items')
             ->when($startDate, fn ($q) => $q->where('created_at', '>=', $startDate))
@@ -85,10 +88,12 @@ class TransactionController extends Controller
         $payload = $request->validated();
 
         /** @var Transaction $transaction */
-        $transaction = DB::transaction(function () use ($payload) {
+        $transaction = DB::transaction(function () use ($payload, $request) {
+            $locationId = $request->input('current_location_id');
             $productIds = collect($payload['items'])->pluck('product_id')->all();
 
             $products = Product::query()
+                ->where('location_id', $locationId)
                 ->whereIn('id', $productIds)
                 ->lockForUpdate()
                 ->get();
@@ -138,6 +143,7 @@ class TransactionController extends Controller
                 'total' => $subtotal,
                 'paid' => $payload['paid'],
                 'change' => $payload['paid'] - $subtotal,
+                'location_id' => $locationId,
             ]);
 
             foreach ($items as $item) {
@@ -156,6 +162,7 @@ class TransactionController extends Controller
                     'type' => 'out',
                     'amount' => $item['qty'],
                     'note' => 'Penjualan ' . $transaction->code,
+                    'location_id' => $locationId,
                 ]);
             }
 

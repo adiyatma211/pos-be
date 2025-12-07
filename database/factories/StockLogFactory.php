@@ -20,10 +20,11 @@ class StockLogFactory extends Factory
     {
         return [
             'product_id' => Product::factory(),
-            'transaction_id' => null,
+            'transaction_id' => fake()->optional(0.7)->randomNumber(), // 70% chance of having transaction_id
             'type' => fake()->randomElement(['in', 'out']),
             'amount' => fake()->numberBetween(1, 25),
             'note' => fake()->sentence(),
+            'location_id' => \App\Models\Location::factory(),
         ];
     }
 }

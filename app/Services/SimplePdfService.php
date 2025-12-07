@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Transaction;
+use App\Models\Receipt;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 

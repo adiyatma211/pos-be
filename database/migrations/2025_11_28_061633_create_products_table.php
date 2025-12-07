@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('products', function (Blueprint $table) {
             $table->id('id')->primary();
             $table->string('name');
-            $table->decimal('price');
-            $table->decimal('stock')->default(0);
+            $table->integer('price');
+            $table->integer('stock')->default(0);
             $table->string('photo_url')->nullable();
             $table->integer('category_id');
             $table->timestamps();
